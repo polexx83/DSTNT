@@ -1,0 +1,122 @@
+{
+  "$schema": "https://schema.design-tokens.net/",
+  "version": "0.1.0",
+  "name": "DSTNT Design Tokens from Figma",
+  "source": "Figma",
+  "description": "Извлеченные токены дизайна из Figma файла 03.MKVP--Token",
+  "file_key": "N3fcmglAoURnMDKuMohx0A",
+  "last_sync": "2025-10-27",
+  "fills": {
+    "fill1": { "value": "#474a59", "type": "color", "description": "Background dark" },
+    "fill2": { "value": "#f1f2f4", "type": "color", "description": "Background light" },
+    "fill3": { "value": "#ffffff", "type": "color", "description": "White" },
+    "fill4": { "value": "#161617", "type": "color", "description": "Dark background" },
+    "fill5": { "value": "#1d1e26", "type": "color", "description": "Dark surface" },
+    "fill6": { "value": "#000000", "type": "color", "description": "Black" },
+    "fill7": { "value": "#222222", "type": "color", "description": "Dark gray" },
+    "fill8": { "value": "#151617", "type": "color", "description": "Very dark" },
+    "fill9": { "value": "imageRef", "type": "image", "description": "Image reference" },
+    "fill10": { "value": "#37383c", "type": "color", "description": "Gray dark" },
+    "fill11": { "value": "#0062ff", "type": "color", "description": "Primary blue" },
+    "fill12": { "value": "#f64e4e", "type": "color", "description": "Error red" },
+    "fill13": { "value": "#74777f", "type": "color", "description": "Neutral gray" },
+    "fill14": { "value": "#a7b0be", "type": "color", "description": "Light gray" },
+    "fill15": { "value": "#2b313b", "type": "color", "description": "Dark blue-gray" },
+    "fill16": { "value": "#0046e2", "type": "color", "description": "Primary dark blue" },
+    "fill17": { "value": "#0132b0", "type": "color", "description": "Primary darker blue" },
+    "fill18": { "value": "#0045e1", "type": "color", "description": "Primary medium blue" },
+    "fill19": { "value": "#fff7f0", "type": "color", "description": "Warning light" },
+    "fill20": { "value": "#322c25", "type": "color", "description": "Warning dark" },
+    "fill21": { "value": "#e1fbe6", "type": "color", "description": "Success light" },
+    "fill22": { "value": "#1c3345", "type": "color", "description": "Success dark" },
+    "fill23": { "value": "#f9e5e7", "type": "color", "description": "Error light" },
+    "fill24": { "value": "#713636", "type": "color", "description": "Error dark" },
+    "fill25": { "value": "#fe8c19", "type": "color", "description": "Orange accent" },
+    "fill26": { "value": "#d6d8dd", "type": "color", "description": "Border light" },
+    "fill27": { "value": "#4c4c4c", "type": "color", "description": "Gray medium" },
+    "fill28": { "value": "#edf5ff", "type": "color", "description": "Info light" },
+    "fill29": { "value": "#313131", "type": "color", "description": "Dark surface" },
+    "fill30": { "value": "#fbfbfb", "type": "color", "description": "Very light gray" },
+    "fill31": { "value": "#e5e7eb", "type": "color", "description": "Light gray" },
+    "fill32": { "value": "#8d939d", "type": "color", "description": "Text secondary" },
+    "fill33": { "value": "#d9d9d9", "type": "color", "description": "Border" },
+    "fill34": { "value": "#7f7f7f", "type": "color", "description": "Text tertiary" },
+    "fill35": { "value": "#d4d4d4", "type": "color", "description": "Disabled" },
+    "fill36": { "value": "#4788ea", "type": "color", "description": "Link blue" },
+    "fill37": { "value": "#1a6be5", "type": "color", "description": "Link hover" },
+    "fill38": { "value": "#1760cf", "type": "color", "description": "Link active" },
+    "fill39": { "value": "#404752", "type": "color", "description": "Gray dark medium" },
+    "fill40": { "value": "#4d5562", "type": "color", "description": "Gray dark" },
+    "fill41": { "value": "#5e6d83", "type": "color", "description": "Gray blue" },
+    "fill42": { "value": "#e2e5e9", "type": "color", "description": "Border light" },
+    "fill43": { "value": "#8995a8", "type": "color", "description": "Gray blue light" },
+    "fill44": { "value": "#4c5767", "type": "color", "description": "Gray blue dark" },
+    "fill45": { "value": "#cc7700", "type": "color", "description": "Orange dark" },
+    "fill46": { "value": "#1a1e23", "type": "color", "description": "Very dark" },
+    "fill47": { "value": "#252a32", "type": "color", "description": "Dark blue" },
+    "fill48": { "value": "#fe9f19", "type": "color", "description": "Orange" },
+    "fill49": { "value": "#49b56e", "type": "color", "description": "Success green" },
+    "fill50": { "value": "#e04353", "type": "color", "description": "Error" },
+    "fill51": { "value": "#1c7ec6", "type": "color", "description": "Info blue" },
+    "fill52": { "value": "#1760ce", "type": "color", "description": "Primary hover" },
+    "fill53": { "value": "#f46158", "type": "color", "description": "Error red" },
+    "fill54": { "value": "#1d3345", "type": "color", "description": "Success dark blue" },
+    "fill55": { "value": "#313742", "type": "color", "description": "Dark gray blue" },
+    "fill56": { "value": "#f6f6f6", "type": "color", "description": "Very light background" },
+    "fill57": { "value": "#dde3ea", "type": "color", "description": "Light border" },
+    "fill58": { "value": "#ebebeb", "type": "color", "description": "Light gray border" },
+    "fill59": { "value": "#6fa3ff", "type": "color", "description": "Blue accent" }
+  },
+  "effects": {
+    "effect1": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 8, "color": "rgba(138, 150, 168, 0.40)", "x": 0, "y": 4 },
+        { "blur": 4, "color": "rgba(138, 150, 168, 0.08)", "x": 0, "y": -2 }
+      ]
+    },
+    "effect2": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 16, "color": "rgba(138, 150, 168, 0.40)", "x": 0, "y": 4 },
+        { "blur": 6, "color": "rgba(138, 150, 168, 0.08)", "x": 0, "y": 0 }
+      ]
+    },
+    "effect3": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 8, "color": "rgba(0, 0, 0, 0.40)", "x": 0, "y": 4 },
+        { "blur": 4, "color": "rgba(0, 0, 0, 0.08)", "x": 0, "y": -2 }
+      ]
+    },
+    "effect4": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 16, "color": "rgba(0, 0, 0, 0.04)", "x": 0, "y": 0 }
+      ]
+    },
+    "effect5": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 16, "color": "#181313", "x": 0, "y": 0 }
+      ]
+    },
+    "effect6": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 40, "color": "rgba(138, 150, 168, 0.20)", "x": 0, "y": 4 }
+      ]
+    },
+    "effect7": {
+      "type": "drop-shadow",
+      "value": [
+        { "blur": 40, "color": "rgba(0, 0, 0, 0.20)", "x": 0, "y": 4 }
+      ]
+    }
+  },
+  "strokes": {
+    "stroke1": { "align": "inside", "color": "#000000", "width": 1 },
+    "stroke2": { "align": "inside", "color": "#fe8c19", "width": 1 }
+  }
+}
+

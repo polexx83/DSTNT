@@ -1,0 +1,158 @@
+---
+alwaysApply: true
+---
+
+# Правила работы с Figma MCP в DSTNT
+
+## ПРОБЛЕМА: Переполнение контекста
+
+При работе с Figma через MCP часто возникает проблема переполнения контекста из-за больших объемов данных. **ВСЕГДА** следуй этим правилам.
+
+## КРИТИЧЕСКИ ВАЖНЫЕ ПРАВИЛА
+
+### 1. НИКОГДА не получай весь файл целиком
+
+**НЕПРАВИЛЬНО:**
+```
+GetFileJson для всего файла без параметров
+```
+
+**ПРАВИЛЬНО:**
+```
+Для компонентов: GetComponent с node_id
+Для обзора: DiscoverFigmaResources или GetFileJson с depth=2
+```
+
+### 2. ВСЕГДА используй simplify=true
+
+По умолчанию `simplify=true`, но явно указывай для ясности:
+- Уменьшает размер на 70%+
+- Возвращает чистый, code-friendly JSON
+- Удаляет пустые значения
+
+### 3. Ограничивай глубину depth
+
+Для обзора структуры файла:
+- `depth: 2` - только страницы и топ-уровень
+- `depth: 3` - страницы, фреймы, компоненты
+- НЕ используй больше depth для обзора всего файла
+
+### 4. Используй специализированные инструменты
+
+Выбирай правильный инструмент для задачи:
+
+| Задача | Инструмент | Параметры |
+|--------|-----------|-----------|
+| Конкретный компонент | `GetComponent` | `node_id`, `simplify: true` |
+| Токены дизайна | `ExtractDesignTokens` | `include_variables: true` |
+| Стили | `GetFileStyles` | - |
+| Переменные | `GetLocalVariables` | - |
+| Обзор структуры | `DiscoverFigmaResources` | `max_depth: 2` |
+| Несколько компонентов | `GetFileJson` | `ids: "id1,id2"` |
+
+## WORKFLOW ДЛЯ КОМПОНЕНТОВ
+
+### Шаг 1: Получить структуру
+```typescript
+DiscoverFigmaResources({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  max_depth: 2
+})
+```
+
+### Шаг 2: Получить конкретный компонент
+```typescript
+GetComponent({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  node_id: "3312:112347",
+  simplify: true
+})
+```
+
+### Шаг 3: Получить токены (если нужно)
+```typescript
+ExtractDesignTokens({
+  file_key: "N3fcmglAoURnMDKuMohx0A",
+  include_variables: true,
+  extract_from_nodes: false
+})
+```
+
+## ЗАПРЕЩЕНО
+
+- ❌ Получать весь файл через `GetFileJson` без параметров
+- ❌ Использовать `depth: 10` для всего файла
+- ❌ Использовать `simplify: false` без явной необходимости
+- ❌ Получать геометрию (`geometry: "paths"`) без необходимости
+- ❌ Делать множественные запросы к большому файлу
+
+## РЕКОМЕНДУЕТСЯ
+
+- ✅ Начинать с `DiscoverFigmaResources` для обзора
+- ✅ Получать конкретные компоненты через `GetComponent`
+- ✅ Использовать `GetFileJson` только с `ids` параметром
+- ✅ Получать токены через `ExtractDesignTokens`
+- ✅ Работать по одному компоненту за раз
+
+## КОНФИГУРАЦИЯ
+
+### Основные файлы:
+- **Компоненты**: `a9nmr5CbQqNOoCchflDJxV`
+- **Токены**: `N3fcmglAoURnMDKuMohx0A`
+
+### Смотри также:
+- `FIGMA_CONFIG.md` - токены доступа
+- `FIGMA_WORKFLOW.md` - подробный гайд
+- `docs/migration/FIGMA_VARIANTS_MIGRATION.md` - **гайд по переносу компонентов с вариантами**
+- `FIGMA_LINKS.md` - ссылки на компоненты
+
+## ПРИМЕРЫ
+
+### Для работы с Button:
+```typescript
+// 1. Получить компонент
+GetComponent({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  node_id: "3312:112347",
+  simplify: true
+})
+
+// 2. Если нужны только токены
+ExtractDesignTokens({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  include_variables: true
+})
+```
+
+### Для обзора файла:
+```typescript
+// ✅ ПРАВИЛЬНО
+DiscoverFigmaResources({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  max_depth: 2
+})
+
+// ❌ НЕПРАВИЛЬНО
+GetFileJson({ file_key: "a9nmr5CbQqNOoCchflDJxV" })
+```
+
+### Для нескольких компонентов:
+```typescript
+// ✅ ПРАВИЛЬНО - получаешь только нужные
+GetFileJson({
+  file_key: "a9nmr5CbQqNOoCchflDJxV",
+  ids: "3312:112347,4184:4301",
+  simplify: true
+})
+```
+
+## ПАМЯТКА
+
+**ЗОЛОТОЕ ПРАВИЛО:**
+"Получай конкретные узлы, а не весь файл"
+
+**ДЛЯ КОМПОНЕНТОВ:** `GetComponent`
+**ДЛЯ ТОКЕНОВ:** `ExtractDesignTokens`
+**ДЛЯ ОБЗОРА:** `DiscoverFigmaResources` с `max_depth: 2`
+
+**НИКОГДА:** `GetFileJson` без параметров

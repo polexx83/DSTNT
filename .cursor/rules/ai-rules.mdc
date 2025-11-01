@@ -1,0 +1,179 @@
+---
+alwaysApply: true
+---
+
+# DSTNT Design System - Детальные правила
+
+> Детальный справочник для работы над проектом. Основные правила смотри в `main.mdc`
+
+## О проекте
+
+DSTNT Design System - это полноценная дизайн-система компонентов с гайдами, состояниями, правилами и примерами использования.
+
+**Цель:** Создать корпоративную дизайн-систему для быстрой разработки интерфейсов.
+
+**Подробнее:** Смотри `README.md` в корне проекта
+
+**Основные правила:** Смотри `main.mdc` - там критически важные правила
+
+## Быстрый запуск - где что лежит
+
+### Документация
+- `README.md` - О проекте, цели, концепция
+- `QUICK_START.md` - Быстрая справка по структуре
+- `PROJECT_STATUS.md` - Текущий прогресс проекта
+- `docs/migration/README.md` - **Инструкции по миграции компонентов**
+
+### Конфигурация
+- `FIGMA_CONFIG.md` - **Настройки доступа к Figma**
+- `FIGMA_LINKS.md` - Все ссылки на компоненты в Figma
+- `src/tokens/` - Дизайн-токены (цвета, тени, типографика)
+
+### Миграция компонентов
+- `docs/migration/COMPONENT_MIGRATION_WORKFLOW.md` - **Полный workflow миграции**
+- `docs/migration/FIGMA_VARIANTS_MIGRATION.md` - Гайд по компонентам с вариантами
+- `docs/migration/COMPONENT_[Name]_MIGRATION.md` - Документы миграции конкретных компонентов
+
+### Правила работы
+- `.cursor/rules/figma-mcp.mdc` - **Правила работы с Figma MCP**
+- `.cursor/rules/component-documentation.mdc` - Правила документации
+- `.cursor/rules/playground-guide.mdc` - Правила для playground
+
+### Шаблоны
+- `templates/` - Шаблоны для создания компонентов
+
+## Доступ к Figma
+
+**Статус:** Доступ работает через MCP (проверено)
+
+**Конфигурация:**
+- Основной файл компонентов: `a9nmr5CbQqNOoCchflDJxV`
+- Файл токенов: `N3fcmglAoURnMDKuMohx0A`
+- Файл иконок: `dXjrLWZXtCBZr9jnqJkOGq`
+
+**Подробнее:** `FIGMA_CONFIG.md`
+
+**КРИТИЧЕСКИ ВАЖНО:** Смотри `.cursor/rules/figma-mcp.mdc` - там правила работы с Figma MCP (как не переполнить контекст)
+
+## Миграция компонентов из Figma
+
+**Главный документ:** `docs/migration/COMPONENT_FULL_WORKFLOW.md` - **Единый workflow от Figma до Playground с отслеживанием прогресса**
+
+**Альтернативный документ:** `docs/migration/COMPONENT_MIGRATION_WORKFLOW.md` - детальный workflow миграции
+
+### Быстрый процесс:
+1. Получить ссылку на компонент в Figma
+2. Создать документ миграции `docs/migration/COMPONENT_[Name]_MIGRATION.md`
+3. Следовать `COMPONENT_FULL_WORKFLOW.md` - полный процесс от начала до публикации в Playground
+4. Отслеживать прогресс в журнале выполнения документа миграции
+
+**Для компонентов с вариантами:** `docs/migration/FIGMA_VARIANTS_MIGRATION.md`
+
+## КРИТИЧЕСКОЕ ПРАВИЛО
+
+### Запрещено создавать без разрешения
+
+**НИКОГДА не создавай без ЯВНОГО согласия:**
+- Компоненты (.tsx, .types.ts)
+- Документацию (README.md)
+- Тесты (.test.tsx)
+- Stories (.stories.tsx)
+- Любые другие файлы
+
+**ВСЕГДА спроси разрешение:**
+1. Покажи что планируется создать
+2. Получи подтверждение "да", "создай", "ok"
+3. Только после согласия - создавай
+
+**Исключения:**
+- Можно показывать код в markdown
+- Можно анализировать существующие файлы
+
+## Базовые принципы
+
+1. **Единообразие** - все компоненты используют токены из `src/tokens/`
+2. **Модульность** - компоненты независимы и переиспользуемы
+3. **Документирование** - обязательны README.md, JSDoc, ссылка на Figma
+
+## Структура компонента
+
+```
+src/components/Button/
+├── Button.tsx          # Основной код
+├── Button.types.ts     # TypeScript типы
+├── Button.test.tsx     # Тесты
+├── Button.stories.tsx  # Storybook
+└── README.md           # Документация
+```
+
+**Шаблоны:** `templates/` - использовать для новых компонентов
+
+## Работа с Figma
+
+**Главное правило:** НИКОГДА не получать весь файл целиком!
+
+**Используй:**
+- `GetComponent` для конкретного компонента
+- `DiscoverFigmaResources` для обзора структуры (max_depth: 2)
+- `ExtractDesignTokens` для токенов
+
+**Подробнее:** `.cursor/rules/figma-mcp.mdc`
+
+**Ссылки:** Все ссылки на компоненты добавлять в `FIGMA_LINKS.md`
+
+## Токены дизайна
+
+**Где:** `src/tokens/` - цвета, типографика, отступы, тени
+
+**Правило:** ТОЛЬКО токены, НЕТ хардкодных значений
+
+**Источник:** Figma файл `N3fcmglAoURnMDKuMohx0A` (03.MKVP--Token)
+
+**КРИТИЧЕСКИ ВАЖНО:** Все компоненты ОБЯЗАТЕЛЬНО должны использовать только токены из `src/tokens/`. Никаких хардкодных значений (цвета, размеры, отступы, радиусы, тени)!
+
+### ✅ ПРАВИЛЬНО:
+```tsx
+import { colors, spacing, typography, borders, shadows } from '../../tokens';
+
+<div style={{
+  padding: spacing.lg,           // Не '24px'
+  backgroundColor: colors.primary.default,  // Не '#0062ff'
+  fontSize: typography.desktop.button.buttonM.fontSize,
+  borderRadius: borders.radius.sm,  // Не '8px'
+  boxShadow: shadows.sm,
+}}>
+```
+
+### ❌ НЕПРАВИЛЬНО:
+```tsx
+<div style={{
+  padding: '24px',               // ❌ ХАРДКОД - ЗАПРЕЩЕНО!
+  backgroundColor: '#0062ff',    // ❌ ХАРДКОД - ЗАПРЕЩЕНО!
+  fontSize: '14px',              // ❌ ХАРДКОД - ЗАПРЕЩЕНО!
+  borderRadius: '8px',           // ❌ ХАРДКОД - ЗАПРЕЩЕНО!
+}}>
+```
+
+**Подробнее:** Смотри `docs/migration/COMPONENT_FULL_WORKFLOW.md` - раздел "Работа с токенами"
+
+## Ссылки на детальные инструкции
+
+### Миграция компонентов
+- **Полный workflow (РЕКОМЕНДУЕТСЯ):** `docs/migration/COMPONENT_FULL_WORKFLOW.md` - от Figma до Playground с отслеживанием прогресса
+- **Детальный workflow миграции:** `docs/migration/COMPONENT_MIGRATION_WORKFLOW.md`
+- **Компоненты с вариантами:** `docs/migration/FIGMA_VARIANTS_MIGRATION.md`
+- **Пример миграции:** `docs/migration/COMPONENT_TextAndImage_MIGRATION.md`
+
+### Работа с Figma
+- **Правила MCP:** `.cursor/rules/figma-mcp.mdc`
+- **Конфигурация:** `FIGMA_CONFIG.md`
+- **Ссылки:** `FIGMA_LINKS.md`
+
+### Документация
+- **Правила документации:** `.cursor/rules/component-documentation.mdc`
+- **Playground:** `.cursor/rules/playground-guide.mdc`
+
+### Общая информация
+- **О проекте:** `README.md`
+- **Быстрый старт:** `QUICK_START.md`
+- **Статус проекта:** `PROJECT_STATUS.md`

@@ -1,0 +1,520 @@
+---
+alwaysApply: true
+---
+
+# Инструкция по оформлению компонентов в Playground DSTNT
+
+## Назначение
+
+Этот документ описывает правила и принципы оформления компонентов в песочнице (playground) DSTNT Design System. Инструкция создана на основе анализа структуры Ant Design и best practices документации компонентов.
+
+**КРИТИЧЕСКИ ВАЖНО:** Все компоненты в playground **ОБЯЗАТЕЛЬНО** должны использовать только токены из `src/tokens/`. Никаких хардкодных значений (цвета, размеры, отступы, радиусы, тени)!
+
+## Основные принципы
+
+### 1. Иерархия информации
+
+Каждая страница компонента имеет СТРОГО ОПРЕДЕЛЕННУЮ последовательность секций:
+
+```
+1. Заголовок компонента (H1) + ссылка на Figma
+2. Описание компонента (1-2 абзаца)
+3. Варианты (все примеры компонента)
+4. Конструктор (интерактивный, без сворачивания)
+5. Параметры (таблица API)
+6. Показать код (collapsible с примерами использования)
+```
+
+### 2. Визуальная структура
+
+Все примеры компонентов должны быть обернуты в контейнер с визуальным оформлением:
+
+```tsx
+// Обертка для примеров
+<div style={{
+  padding: '32px',           // Внутренние отступы
+  backgroundColor: '#f6f6f6', // Светло-серый фон
+  borderRadius: '12px',       // Скругленные углы
+  border: '1px solid #dde3ea', // Тонкая серая рамка
+}}>
+  {/* Примеры компонента */}
+</div>
+```
+
+### 3. Отступы между секциями
+
+- Между секциями компонентов: `marginBottom: '64px'`
+- Между заголовком и примером: `marginBottom: '16px'` или `marginBottom: '24px'`
+- Внутри контейнера с примерами: `padding: '32px'`
+
+## Структура заголовка компонента
+
+### Базовый заголовок
+
+```tsx
+<h3 style={{ 
+  fontSize: '20px', 
+  fontWeight: 600, 
+  marginBottom: '24px', 
+  color: '#161617' 
+}}>
+  Название компонента
+</h3>
+```
+
+### Заголовок со ссылкой на Figma
+
+```tsx
+<div style={{ 
+  display: 'flex', 
+  alignItems: 'center', 
+  gap: '12px', 
+  marginBottom: '16px' 
+}}>
+  <h3 style={{ 
+    fontSize: '20px', 
+    fontWeight: 600, 
+    color: '#161617' 
+  }}>
+    Название компонента
+  </h3>
+  <a 
+    href="https://www.figma.com/.../?node-id=..." 
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      fontSize: '14px',
+      color: '#0062ff',
+      textDecoration: 'none',
+      padding: '4px 8px',
+      borderRadius: '4px',
+      backgroundColor: '#edf5ff',
+    }}
+  >
+    View in Figma
+  </a>
+</div>
+```
+
+## Организация примеров
+
+### Группировка примеров
+
+Примеры компонентов группируются по принципам:
+
+1. **По размеру** (если компонент имеет разные размеры)
+2. **По вариантам** (primary, secondary, outline)
+3. **По состояниям** (default, hover, active, disabled, loading, error)
+4. **По типам** (например, для Avatar: с инициалами, с картинкой, с бейджем)
+
+### Типичная структура секции
+
+```tsx
+<section style={{ marginBottom: '64px' }}>
+  {/* Заголовок с Figma ссылкой */}
+  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+    <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#161617' }}>
+      Avatar - All Sizes (16, 24, 32, 36, 44, 48, 284)
+    </h3>
+    <a href="..." style={...}>View in Figma</a>
+  </div>
+
+  {/* Контейнер с примерами */}
+  <div style={{
+    padding: '32px',
+    backgroundColor: '#f6f6f6',
+    borderRadius: '12px',
+    border: '1px solid #dde3ea',
+  }}>
+    {/* Примеры компонента */}
+  </div>
+</section>
+```
+
+## Layout для примеров
+
+### Flexbox для горизонтального расположения
+
+```tsx
+<div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+  <Component />
+  <Component />
+  <Component />
+</div>
+```
+
+### Flexbox wrap для множественных примеров
+
+```tsx
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px' }}>
+  <Component />
+  <Component />
+  <Component />
+</div>
+```
+
+### Grid для структурированного расположения
+
+```tsx
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+  <Component />
+  <Component />
+  <Component />
+</div>
+```
+
+## Отображение с подписями
+
+### Вертикальное расположение (компонент + подпись)
+
+```tsx
+<div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
+  <Component />
+  <span style={{ fontSize: '12px', color: '#5e6d83' }}>Подпись</span>
+</div>
+```
+
+## Консистентность типографики
+
+### Заголовки
+
+- **H2 (страничный заголовок)**: `fontSize: '24px'`, `fontWeight: 600`, `color: '#161617'`, `marginBottom: '16px'`
+- **H3 (заголовок секции)**: `fontSize: '20px'`, `fontWeight: 600`, `color: '#161617'`, `marginBottom: '16pxpx'` или `'24px'`
+- **H4 (подзаголовок)**: `fontSize: '18px'`, `fontWeight: 600`, `color: '#161617'`, `marginBottom: '16px'`
+
+### Текст
+
+- **Основной текст**: `fontSize: '16px'`, `lineHeight: '24px'`, `color: '#5e6d83'`
+- **Вторичный текст**: `fontSize: '14px'`, `color: '#5e6d83'`
+- **Маленький текст**: `fontSize: '12px'`, `color: '#5e6d83'`
+
+## Цветовая схема
+
+### Цвета для UI элементов
+
+- **Основной цвет**: `#161617` - для заголовков
+- **Вторичный цвет**: `#5e6d83` - для текста
+- **Фон контейнера**: `#f6f6f6` - светло-серый
+- **Рамка**: `#dde3ea` - серая
+- **Акцент (ссылки)**: `#0062ff` - синий
+- **Фон ссылок**: `#edf5ff` - светло-синий
+
+### Использование токенов
+
+**ВАЖНО**: Для цветов, отступов и других значений используй токены из `src/tokens/`, а не хардкодные значения:
+
+```tsx
+import { colors, spacing } from '../../tokens';
+
+// ✅ ПРАВИЛЬНО
+<div style={{ padding: spacing.lg, color: colors.primary.default }}>
+
+// ❌ НЕПРАВИЛЬНО
+<div style={{ padding: '24px', color: '#0062ff' }}>
+```
+
+## Адаптивность
+
+### Ограничение ширины контента
+
+```tsx
+// Обертка всей страницы компонентов
+<div style={{ maxWidth: '1000px' }}>
+  {/* Контент */}
+</div>
+```
+
+### Адаптивные сетки
+
+```tsx
+// Адаптивная сетка с минимальной шириной колонки
+<div style={{ 
+  display: 'grid', 
+  gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', 
+  gap: '12px' 
+}}>
+```
+
+## Интерактивность
+
+### Использование состояния
+
+Для интерактивных примеров используй React state:
+
+```tsx
+import { useState } from 'react';
+
+export const Components: React.FC = () => {
+  const [activeTab, setActiveTab] = useState('1');
+
+  return (
+    <Tabs activeTab={activeTab} onChange={setActiveTab}>
+      <Tab id="1" label="Tab 1">Content 1</Tab>
+      <Tab id="2" label="Tab 2">Content 2</Tab>
+    </Tabs>
+  );
+};
+```
+
+## Элементы оформления
+
+### 1. Ссылки на Figma
+
+**Рекомендуется** добавлять ссылку на Figma для каждого компонента (опционально):
+
+```tsx
+<a 
+  href="https://www.figma.com/design/a9nmr5CbQqNOoCchflDJxV/01.MKVP--Main-DS?node-id=XXXX&m=dev" 
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    fontSize: '14px',
+    color: '#0062ff',
+    textDecoration: 'none',
+    padding: '4px 8px',
+    borderRadius: '4px',
+    backgroundColor: '#edf5ff',
+  }}
+>
+  View in Figma
+</a>
+```
+
+### 2. Импорты компонентов
+
+```tsx
+import { ComponentName } from '../../components/ComponentName';
+import { tokens } from '../../tokens';
+```
+
+### 3. Типизация
+
+Рекомендуется типизировать все примеры:
+
+```tsx
+export const Components: React.FC = () => {
+  // ...
+};
+```
+
+## Порядок секций на странице компонента
+
+### СТРОГАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ
+
+Каждая страница компонента должна следовать этой последовательности:
+
+#### 1. Заголовок компонента (H1) + ссылка на Figma
+```tsx
+<div style={{ display: 'flex', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg }}>
+  <h1 style={{ fontSize: typography.desktop.header.h2.fontSize, fontWeight: 600, color: colors.text.primary }}>
+    ComponentName
+  </h1>
+  <a href={component.figmaUrl} target="_blank" rel="noopener noreferrer" style={{...}}>
+    View in Figma
+  </a>
+</div>
+```
+
+#### 2. Описание компонента
+```tsx
+<p style={{
+  fontSize: typography.desktop.body.body200Long.fontSize,
+  lineHeight: typography.desktop.body.body200Long.lineHeight,
+  color: colors.text.secondary,
+  marginBottom: spacing.xl,
+}}>
+  {component.description}
+</p>
+```
+
+#### 3. Варианты (примеры компонента)
+```tsx
+<div style={{
+  padding: spacing.xl,
+  backgroundColor: colors.light.cardPrimary,
+  borderRadius: spacing.sm,
+  border: `1px solid ${colors.border.light}`,
+  marginBottom: spacing.xl,
+}}>
+  {/* Все варианты компонента */}
+</div>
+```
+
+#### 4. Конструктор (интерактивный, без сворачивания)
+```tsx
+<ComponentBuilderWithoutCollapse componentId={componentId} />
+```
+
+Конструктор всегда развернут и отображает:
+- Левая колонка: Live preview компонента
+- Правая колонка: Настройки параметров + collapsible код
+
+#### 5. Параметры (таблица API)
+```tsx
+<div style={{ marginBottom: spacing.lg }}>
+  <h3 style={{ fontSize: typography.desktop.header.h6.fontSize, fontWeight: 600, marginBottom: spacing.md }}>
+    Параметры
+  </h3>
+  <table>{/* Таблица параметров */}</table>
+</div>
+```
+
+#### 6. Показать код (collapsible)
+```tsx
+<div>
+  <button onClick={() => setIsCodeOpen(!isCodeOpen)}>
+    Показать код ▼
+  </button>
+  {isCodeOpen && (
+    <div style={{ backgroundColor: colors.dark.pagePrimary }}>
+      <pre><code>{codeExample}</code></pre>
+    </div>
+  )}
+</div>
+```
+
+## Пример полной страницы компонента
+
+```tsx
+export const ComponentPage: React.FC<ComponentPageProps> = ({ componentId }) => {
+  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  
+  return (
+    <div style={{ maxWidth: '1000px' }}>
+      {/* 1. Заголовок + Figma */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg }}>
+        <h1 style={{ fontSize: typography.desktop.header.h2.fontSize, fontWeight: 600, color: colors.text.primary }}>
+          Button
+        </h1>
+        <a href="..." target="_blank" rel="noopener noreferrer" style={...}>View in Figma</a>
+      </div>
+
+      {/* 2. Описание */}
+      <p style={{ fontSize: typography.desktop.body.body200Long.fontSize, ... }}>
+        Кнопка с поддержкой 48 вариантов...
+      </p>
+
+      {/* 3. Варианты */}
+      <div style={{ padding: spacing.xl, backgroundColor: colors.light.cardPrimary, ... }}>
+        {/* Примеры */}
+      </div>
+
+      {/* 4. Конструктор */}
+      <ComponentBuilderWithoutCollapse componentId={componentId} />
+
+      {/* 5. Параметры */}
+      <div style={{ marginBottom: spacing.lg }}>
+        <h3>Параметры</h3>
+        <table>{/* ... */}</table>
+      </div>
+
+      {/* 6. Показать код */}
+      <div>
+        <button onClick={() => setIsCodeOpen(!isCodeOpen)}>Показать код ▼</button>
+        {isCodeOpen && <div>{codeExample}</div>}
+      </div>
+    </div>
+  );
+};
+```
+
+## Запрещенные практики
+
+- ❌ Хардкодные цвета вместо токенов
+- ❌ Непоследовательные отступы
+- ❌ Разные стили для похожих элементов
+- ❌ Отсутствие ссылок на Figma
+- ❌ Неорганизованные примеры без группировки
+- ❌ Отсутствие адаптивности
+
+## Рекомендуемые практики
+
+- ✅ Использование токенов из `src/tokens/`
+- ✅ Консистентные отступы (64px между секциями, 32px внутри контейнеров)
+- ✅ Единая типографика
+- ✅ Группировка примеров по логике
+- ✅ Ссылка на Figma (рекомендуется)
+- ✅ Показ всех размеров/вариаций/состояний
+- ✅ Интерактивность через React state
+- ✅ Подписи к примерам где необходимо
+- ✅ Адаптивные layout'ы
+
+## Чек-лист перед добавлением компонента в playground
+
+- [ ] **Последовательность секций соблюдена**: Заголовок → Описание → Варианты → Конструктор → Параметры → Код
+- [ ] **Заголовок H1** с ссылкой на Figma
+- [ ] **Описание** компонента (1-2 абзаца)
+- [ ] **Варианты** в контейнере с правильными стилями (используя токены)
+- [ ] **Конструктор** развернут (ComponentBuilderWithoutCollapse)
+- [ ] **Параметры** в виде таблицы
+- [ ] **Показать код** с collapsible блоком
+- [ ] Правильные отступы между секциями
+- [ ] Использование токенов, а не хардкода
+- [ ] TypeScript типизация
+- [ ] Консистентная типографика
+- [ ] Интерактивность работает (для интерактивных компонентов)
+
+## Интеграция с существующим кодом
+
+Playground находится в `src/playground/App.tsx` и использует роутинг через состояние:
+
+```tsx
+const [currentSection, setCurrentSection] = useState('components');
+
+case 'components':
+  return <Components />;
+```
+
+Новые компоненты добавляются через `ComponentPage.tsx` - файл для отображения индивидуальных страниц компонентов.
+
+## Быстрая справка
+
+### Шаблон полной страницы компонента
+
+**Последовательность секций обязательна:**
+
+```tsx
+export const ComponentPage: React.FC<ComponentPageProps> = ({ componentId }) => {
+  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  
+  return (
+    <div style={{ maxWidth: '1000px' }}>
+      {/* 1. Заголовок + Figma */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg }}>
+        <h1 style={{ fontSize: typography.desktop.header.h2.fontSize, fontWeight: 600, color: colors.text.primary }}>
+          {component.name}
+        </h1>
+        <a href={component.figmaUrl} target="_blank" rel="noopener noreferrer">
+          View in Figma
+        </a>
+      </div>
+
+      {/* 2. Описание */}
+      <p style={{ fontSize: typography.desktop.body.body200Long.fontSize, ... }}>{description}</p>
+
+      {/* 3. Варианты */}
+      <div style={{ padding: spacing.xl, backgroundColor: colors.light.cardPrimary, ... }}>
+        {/* Примеры */}
+      </div>
+
+      {/* 4. Конструктор */}
+      <ComponentBuilderWithoutCollapse componentId={componentId} />
+
+      {/* 5. Параметры */}
+      <div><h3>Параметры</h3><table>{/* ... */}</table></div>
+
+      {/* 6. Показать код */}
+      <div>
+        <button onClick={() => setIsCodeOpen(!isCodeOpen)}>Показать код ▼</button>
+        {isCodeOpen && <div>{codeExample}</div>}
+      </div>
+    </div>
+  );
+};
+```
+
+## Примечания
+
+- Эта инструкция основана на анализе существующей структуры DSTNT и best practices документации компонентов
+- Стили инлайн для простоты и изоляции компонентов
+- Всегда следуй принципам из `ai-rules.mdc` при добавлении новых компонентов

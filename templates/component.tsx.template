@@ -1,0 +1,53 @@
+/**
+ * @fileoverview {ComponentName} - описание компонента
+ * @module @dstnt/components/{ComponentName}
+ */
+
+import React from 'react';
+import { {ComponentName}Props } from './{componentName}.types';
+import './{componentName}.styles.css';
+
+/**
+ * {ComponentName} компонент
+ * 
+ * @description Краткое описание назначения компонента
+ * 
+ * @example
+ * ```tsx
+ * <{ComponentName} variant="primary">
+ *   Click me
+ * </{ComponentName}>
+ * ```
+ */
+export const {ComponentName}: React.FC<{ComponentName}Props> = ({
+  variant = 'primary',
+  size = 'medium',
+  disabled = false,
+  loading = false,
+  children,
+  className,
+  ...rest
+}) => {
+  const classes = [
+    '{component-name}',
+    `{component-name}--variant-${variant}`,
+    `{component-name}--size-${size}`,
+    disabled && '{component-name}--disabled',
+    loading && '{component-name}--loading',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <div className={classes} {...rest}>
+      {loading && <span className="{component-name}__spinner" />}
+      {children}
+    </div>
+  );
+};
+
+{ComponentName}.displayName = '{ComponentName}';
+
+export default {ComponentName};
+

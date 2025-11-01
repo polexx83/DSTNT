@@ -1,0 +1,46 @@
+/**
+ * TypeScript типы для {ComponentName}
+ */
+
+export interface {ComponentName}Props {
+  /**
+   * Вариант отображения компонента
+   */
+  variant?: 'primary' | 'secondary' | 'tertiary';
+  
+  /**
+   * Размер компонента
+   */
+  size?: 'small' | 'medium' | 'large';
+  
+  /**
+   * Отключено ли взаимодействие
+   */
+  disabled?: boolean;
+  
+  /**
+   * Состояние загрузки
+   */
+  loading?: boolean;
+  
+  /**
+   * Содержимое компонента
+   */
+  children?: React.ReactNode;
+  
+  /**
+   * Дополнительный CSS класс
+   */
+  className?: string;
+  
+  /**
+   * Обработчик событий
+   */
+  onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
+  
+  /**
+   * HTML атрибуты
+   */
+  [key: string]: any;
+}
+

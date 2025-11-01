@@ -1,0 +1,125 @@
+# {ComponentName}
+
+Краткое описание назначения и основной функциональности компонента.
+
+## Когда использовать
+
+- ✅ **Используйте** когда нужно [описание случая использования]
+- ✅ **Используйте** когда требуется [другое описание]
+- ⚠️ **Не используйте** когда [противопоказание использования]
+
+## API
+
+### Props
+
+| Параметр | Описание | Тип | По умолчанию | Обязательный |
+|----------|----------|-----|--------------|--------------|
+| `variant` | Вариант отображения | `'primary' \| 'secondary' \| 'tertiary'` | `'primary'` | Нет |
+| `size` | Размер компонента | `'small' \| 'medium' \| 'large'` | `'medium'` | Нет |
+| `disabled` | Отключить взаимодействие | `boolean` | `false` | Нет |
+| `loading` | Состояние загрузки | `boolean` | `false` | Нет |
+| `children` | Содержимое компонента | `React.ReactNode` | - | Да |
+| `className` | CSS класс | `string` | - | Нет |
+| `onClick` | Обработчик клика | `(event: React.MouseEvent) => void` | - | Нет |
+
+## Примеры
+
+### Базовое использование
+
+Самый простой способ использования компонента:
+
+\`\`\`tsx
+import { {ComponentName} } from '@dstnt/components';
+
+function Example() {
+  return (
+    <{ComponentName}>
+      Содержимое
+    </{ComponentName}>
+  );
+}
+\`\`\`
+
+### Варианты
+
+Разные визуальные варианты компонента:
+
+\`\`\`tsx
+function Example() {
+  return (
+    <>
+      <{ComponentName} variant="primary">Основной</{ComponentName}>
+      <{ComponentName} variant="secondary">Вторичный</{ComponentName}>
+      <{ComponentName} variant="tertiary">Третичный</{ComponentName}>
+    </>
+  );
+}
+\`\`\`
+
+### Размеры
+
+Разные размеры компонента:
+
+\`\`\`tsx
+function Example() {
+  return (
+    <>
+      <{ComponentName} size="small">Маленький</{ComponentName}>
+      <{ComponentName} size="medium">Средний</{ComponentName}>
+      <{ComponentName} size="large">Большой</{ComponentName}>
+    </>
+  );
+}
+\`\`\`
+
+### Состояния
+
+Разные состояния компонента:
+
+\`\`\`tsx
+function Example() {
+  return (
+    <>
+      <{ComponentName}>Обычный</{ComponentName}>
+      <{ComponentName} disabled>Отключен</{ComponentName}>
+      <{ComponentName} loading>Загрузка</{ComponentName}>
+    </>
+  );
+}
+\`\`\`
+
+## Состояния
+
+Компонент имеет следующие визуальные состояния:
+
+1. **Default** - стандартное состояние
+2. **Hover** - при наведении курсора
+3. **Active** - при нажатии
+4. **Focus** - при получении фокуса
+5. **Disabled** - отключенное состояние
+6. **Loading** - состояние загрузки
+
+## Design Tokens
+
+Компонент использует следующие токены дизайна:
+
+- `colors.primary.*` - цвета
+- `spacing.*` - отступы
+- `typography.*` - типографика
+- `borders.radius.*` - скругления
+
+## Accessibility
+
+- Компонент поддерживает навигацию с клавиатуры
+- ARIA атрибуты настроены автоматически
+- Поддерживается работа со screen readers
+
+## Design Notes
+
+> **Из Figma**: [Заметки дизайнера о компоненте]
+
+## Changelog
+
+### v0.1.0
+- Начальная версия компонента
+

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSTNT Design System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0062ff;
+      --primary-hover: #1760cf;
+      --text-primary: #161617;
+      --text-secondary: #8d939d;
+      --border-color: #ebebeb;
+      --bg-light: #ffffff;
+      --bg-gray: #f6f6f6;
+    }
+
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif席卷;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 24px;
+      background: linear-gradient(135deg, #f6f6f6 0%, #ffffff 100%);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.17;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Section */
+    section {
+      padding: 80px 24px;
+    }
+
+    section h2 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      margin-top: 48px;
+    }
+
+    section h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      margin-top: 32px;
+    }
+
+    /* Features */
+    .features {
+      background: var(--bg-light);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      background: var(--bg-gray);
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      margin-top: 0;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Environment Support */
+    .environment {
+      background: var(--bg-gray);
+    }
+
+    .browser-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .browser-item {
+      text-align: center;
+      padding: 24px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .browser-item span {
+      font-weight: 500;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* Installation */
+    .installation {
+      background: var(--bg-light);
+    }
+
+    .code-block {
+      background: #2b313b;
+      color: #e2e5e9;
+      padding: 24px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+
+    /* Tokens Section */
+    .tokens {
+      background: var(--bg-light);
+    }
+
+    .token-category {
+      margin-bottom: 64px;
+    }
+
+    /* Color Palette */
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .color-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .color-preview {
+      height: 80px;
+      width: 100%;
+    }
+
+    .color-info {
+      padding: 12px;
+    }
+
+    .color-name {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .color-value {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: monospace;
+    }
+
+    /* Typography */
+    .typography-samples {
+      background: white;
+      padding: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-top: 24px;
+    }
+
+    .typography-item {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .typography-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .typography-preview {
+      margin-bottom: 8px;
+    }
+
+    .typography-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f6f6f6;
+    }
+
+    .typography-detail {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .typography-detail strong {
+      color: var(--text-primary);
+    }
+
+    /* Spacing & Other Tokens */
+    .spacing-grid, .border-grid, .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .spacing-item, .border-item, .shadow-item {
+      background: white;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    .spacing-visual {
+      background: var(--primary);
+      height: 4px;
+      margin: 8px 0;
+      border-radius: 2px;
+    }
+
+    /* Footer */
+    footer {
+      background: #2b313b;
+      color: #8d939d;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #8d939d;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <div class="logo">DSTNT</div>
+      <ul class="nav-links">
+        <li><a href="#features">Возможности</a></li>
+        <li><a href="#tokens">Токены</a></li>
+        <li><a href="#installation">Установка</a></li>
+        <li><a href="#docs">Документация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>DSTNT Design System</h1>
+      <p>Корпоративная система дизайна компонентов с едиными принципами, токенами и документацией для быстрой разработки интерфейсов</p>
+      <a href="#installation" class="btn-primary">Начать использование</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2>Возможности</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Единообразие</h3>
+          <p>Все компоненты следуют единым правилам визуального языка и стандартизированным состояниям</p>
+        </div>
+        <div class="feature-card">
+          <h3>Модульность</h3>
+          <p>Компоненты независимы и переиспользуемы, легко композируются в сложные интерфейсы</p>
+        </div>
+        <div class="feature-card">
+          <h3>Документация</h3>
+          <p>Подробная документация с примерами использования, гайдами и правилами применения</p>
+        </div>
+        <div class="feature-card">
+          <h3>TypeScript</h3>
+          <p>Полная типизация компонентов и токенов для безопасной разработки</p>
+        </div>
+        <div class="feature-card">
+          <h3>Figma Integration</h3>
+          <p>Токены синхронизированы с Figma через MCP сервер для единого источника правды</p>
+        </div>
+        <div class="feature-card">
+          <h3>Темизация</h3>
+          <p>Поддержка светлой и темной темы через систему токенов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation -->
+  <section id="installation" class="installation">
+    <div class="container">
+      <h2>Установка</h2>
+      <p style="margin-bottom: 24px;">DSTNT Design System устанавливается через npm, yarn или pnpm:</p>
+      
+      <div class="code-block">npm install @dstnt/components</div>
+
+      <h3>Использование</h3>
+      <div class="code-block">import { Button } from '@dstnt/components';
+
+function App() {
+  return (
+    &lt;Button type="primary"&gt;Нажмите меня&lt;/Button&gt;
+  );
+}</div>
+
+      <p style="margin-top: 24px;">Для работы с токенами дизайна:</p>
+      <div class="code-block">import { colors, typography, spacing } from '@dstnt/tokens';</div>
+    </div>
+  </section>
+
+  <!-- Environment Support -->
+  <section id="environment" class="environment">
+    <div class="container">
+      <h2>Поддержка браузеров</h2>
+      <div class="browser-list">
+        <div class="browser-item">
+          <div>Chrome</div>
+          <span>последние 2 версии</span>
+        </div>
+        <div class="browser-item">
+          <div>Firefox</div>
+          <span>последние 2 версии</span>
+        </div>
+        <div class="browser-item">
+          <div>Safari</div>
+          <span>последние 2 версии</span>
+        </div>
+        <div class="browser-item">
+          <div>Edge</div>
+          <span>последние 2 версии</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Tokens -->
+  <section id="tokens" class="tokens">
+    <div class="container">
+      <h2>Дизайн-токены</h2>
+      
+      <!-- Colors -->
+      <div class="token-category">
+        <h3>Цвета</h3>
+        <h4>Primary</h4>
+        <div class="colors-grid">
+          <div class="color-card">
+            <div class="color-preview" style="background: #0062ff;"></div>
+            <div class="color-info">
+              <div class="color-name">Default</div>
+              <div class="color-value">#0062ff</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #1760cf;"></div>
+            <div class="color-info">
+              <div class="color-name">Hover</div>
+              <div class="color-value">#1760cf</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #0046e2;"></div>
+            <div class="color-info">
+              <div class="color-name">Active</div>
+              <div class="color-value">#0046e2</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #0132b0;"></div>
+            <div class="color-info">
+              <div class="color-name">Darker</div>
+              <div class="color-value">#0132b0</div>
+            </div>
+          </div>
+        </div>
+
+        <h4>Semantic Colors</h4>
+        <div class="colors-grid">
+          <div class="color-card">
+            <div class="color-preview" style="background: #49b56e;"></div>
+            <div class="color-info">
+              <div class="color-name">Success</div>
+              <div class="color-value">#49b56e</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #fe8c19;"></div>
+            <div class="color-info">
+              <div class="color-name">Warning</div>
+              <div class="color-value">#fe8c19</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #f64e4e;"></div>
+            <div class="color-info">
+              <div class="color-name">Error</div>
+              <div class="color-value">#f64e4e</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #1c7ec6;"></div>
+            <div class="color-info">
+              <div class="color-name">Info</div>
+              <div class="color-value">#1c7ec6</div>
+            </div>
+          </div>
+        </div>
+
+        <h4>Neutral Gray</h4>
+        <div class="colors-grid">
+          <div class="color-card">
+            <div class="color-preview" style="background: #f6f6f6;"></div>
+            <div class="color-info">
+              <div class="color-name">Gray 50</div>
+              <div class="color-value">#f6f6f6</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #ebebeb;"></div>
+            <div class="color-info">
+              <div class="color-name">Gray 100</div>
+              <div class="color-value">#ebebeb</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #8995a8;"></div>
+            <div class="color-info">
+              <div class="color-name">Gray 500</div>
+              <div class="color-value">#8995a8</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-preview" style="background: #2b313b;"></div>
+            <div class="color-info">
+              <div class="color-name">Gray 900</div>
+              <div class="color-value">#2b313b</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="token-category">
+        <h3>Типографика</h3>
+        <h4>Desktop Headers</h4>
+        <div class="typography-samples">
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 80px; font-weight: 700; line-height: 1;">HL2 - Большой заголовок</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 80px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 700</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1</div>
+            </div>
+          </div>
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 48px; font-weight: 700; line-height: 1.17;">H1 - Заголовок первого уровня</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 48px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 700</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1.17</div>
+            </div>
+          </div>
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 32px; font-weight: 700; line-height: 1.25;">H3 - Заголовок третьего уровня</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 32px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 700</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1.25</div>
+            </div>
+          </div>
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 20px; font-weight: 500; line-height: 1.4;">Subtitle 1 - Крупный шрифт параграфа</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 20px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 500</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1.4</div>
+            </div>
+          </div>
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 16px; font-weight: 400; line-height: 1.625;">Body 200 Long - Для набора больших текстов</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 16px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 400</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1.625</div>
+            </div>
+          </div>
+          <div class="typography-item">
+            <div class="typography-preview" style="font-size: 12px; font-weight: 400; line-height: 1.5;">Caption 1 - Самый маленький шрифт системы</div>
+            <div class="typography-details">
+              <div class="typography-detail"><strong>Размер:</strong> 12px</div>
+              <div class="typography-detail"><strong>Вес:</strong> 400</div>
+              <div class="typography-detail"><strong>Line height:</strong> 1.5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacing -->
+      <div class="token-category">
+        <h3>Отступы</h3>
+        <div class="spacing-grid">
+          <div class="spacing-item">
+            <strong>XS</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">4px</div>
+            <div class="spacing-visual" style="width: 100%; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <strong>SM</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">8px</div>
+            <div class="spacing-visual" style="width: 100%; height: 8px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <strong>MD</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">16px</div>
+            <div class="spacing-visual" style="width: 100%; height: 12px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <strong>LG</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">24px</div>
+            <div class="spacing-visual" style="width: 100%; height: 16px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <strong>XL</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">32px</div>
+            <div class="spacing-visual" style="width: 100%; height: 20px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <strong>XXL</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">48px</div>
+            <div class="spacing-visual" style="width: 100%; height: 24px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Borders -->
+      <div class="token-category">
+        <h3>Границы</h3>
+        <h4>Radius</h4>
+        <div class="border-grid">
+          <div class="border-item">
+            <strong>SM</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">8px</div>
+            <div style="width: 60px; height: 40px; background: var(--primary); border-radius: 8px;"></div>
+          </div>
+          <div class="border-item">
+            <strong>Base</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">12px</div>
+            <div style="width: 60px; height: 40px; background: var(--primary); border-radius: 12px;"></div>
+          </div>
+          <div class="border-item">
+            <strong>MD</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">16px</div>
+            <div style="width: 60px; height: 40px; background: var(--primary); border-radius: 16px;"></div>
+          </div>
+          <div class="border-item">
+            <strong>LG</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">24px</div>
+            <div style="width: 60px; height: 40px; background: var(--primary); border-radius: 24px;"></div>
+          </div>
+        </div>
+
+        <h4>Width</h4>
+        <div class="border-grid">
+          <div class="border-item">
+            <strong>Thin</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">1px</div>
+            <div style="width: 100%; height: 20px; border: 1px solid var(--primary); border-radius: 4px;"></div>
+          </div>
+          <div class="border-item">
+            <strong>Base</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">2px</div>
+            <div style="width: 100%; height: 20px; border: 2px solid var(--primary); border-radius: 4px;"></div>
+          </div>
+          <div class="border-item">
+            <strong>Thick</strong>
+            <div style="margin: 8px 0; font-family: monospace; font-size: 12px; color: #8995a8;">3px</div>
+            <div style="width: 100%; height: 20px; border: 3px solid var(--primary); border-radius: 4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shadows -->
+      <div class="token-category">
+        <h3>Тени</h3>
+        <div class="shadow-grid">
+          <div class="shadow-item">
+            <strong>Clickable Default</strong>
+            <div style="margin: 16px 0; padding: 24px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(138, 150, 168, 0.40), 0 -2px 4px rgba(138, 150, 168, 0.08);">
+              Элементы, кнопки
+            </div>
+          </div>
+          <div class="shadow-item">
+            <strong>Big Shadow</strong>
+            <div style="margin: 16px 0; padding: 24px; background: white; border-radius: 8px; box-shadow: 0 4px 40px rgba(138, 150, 168, 0.20);">
+              Большие карточки
+            </div>
+          </div>
+          <div class="shadow-item">
+            <strong>Light Shadow</strong>
+            <div style="margin: 16px 0; padding: 24px; background: white; border-radius: 8px; box-shadow: 0 0 16px rgba(0, 0, 0, 0.04);">
+              Легкая тень
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animations -->
+      <div class="token-category">
+        <h3>Анимации</h3>
+        <div style="background: white; padding: 32px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="margin-bottom: 16px;">
+            <strong>Duration</strong>
+            <ul style="margin-top: 12px; line-height: 2;">
+              <li><code>fast: 150ms</code></li>
+              <li><code>normal: 250ms</code></li>
+              <li><code>slow: 350ms</code></li>
+              <li><code>slower: 500ms</code></li>
+            </ul>
+          </div>
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+            <strong>Easing</strong>
+            <ul style="margin-top: 12px; line-height: 2;">
+              <li><code>linear</code></li>
+              <li><code>easeIn: cubic-bezier(0.4, 0, 1, 1)</code></li>
+              <li><code>easeOut: cubic-bezier(0, 0, 0.2, 1)</code></li>
+              <li><code>easeInOut: cubic-bezier(0.4, 0, 0.2, 1)</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#features">Возможности</a>
+        <a href="#tokens">Токены</a>
+        <a href="#installation">Установка</a>
+        <a href="./README.md">Документация</a>
+        <a href="./CONTRIBUTING.md">Вклад</a>
+      </div>
+      <p style="color: #5e6d83; font-size: 14px;">© 2025 DSTNT Design System</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
